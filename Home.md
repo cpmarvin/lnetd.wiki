@@ -9,6 +9,7 @@ LnetD overview:
 * Router information and inventory ( by using nornir/napalm/custom python parsers)
   
 # Install: 
+* you need python3.6
 
 Note1 ; /opt/lnetd/... is hard coded so it will not work if installed in a different location
 
@@ -20,24 +21,28 @@ Note2 ; please allow the username that runs the app.py write access to DB.
 
 `pip install -r requirements.txt`
 
-Note 3; most of the features requires client side ajax calls so change 127.0.0.1:8801 to the ip address of the server.
+forecast module requires more dependencies,if you can't install fbprophet disable the forecast function.
 
-`lab@cpe:/opt/lnetd/web_app$ grep -R ":8801" *` 
+`
+cd /opt/
+pip install -r requirements_forecast.txt` 
+
+Configure the WEB_IP in the admin section of the app. 
 
 ### run /opt/lnetd/web_app
 `cd /opt/lnetd/web_app`
 
-`python2 app.py`
+`python3 app.py`
 
 go to webserver port 8801 , username is lab password is lab123
 
 For input you can use either isisd or rpc scripts.
 
-For ISISd
+For ISISd ( legacy )
 
 `cd /opt/lnetd/inputs/isisd`
 
-`sudo python lnetd.py`
+`sudo python2 lnetd.py`
 
 For RPC via a juniper device
 
@@ -49,19 +54,17 @@ For RPC via a juniper device
 
 `jnp_isis_routers`
 
-`python2 isis_get.py`
+`python3 isis_get.py`
 
 Once you have the input info to move the info from input database to web app database run below . there is config.ini that you select the input
 
 `cd /opt/lnetd/output`
 
-`python2 to_db_links.py`
+`python3 to_db_links.py`
 
-`python2 to_db_prefixes.py`
+`python3 to_db_prefixes.py`
 
-`python2 to_db_routers.py`
-
-pmacct integration , to use netflow traffic as a demand you need pmacctd configured with sqlite3 support.
+`python3 to_db_routers.py`
 
 example for jnp_rpc below
 
@@ -90,6 +93,7 @@ example for jnp_rpc below
 
 cd to pmacct/sbin directory and run ./nfacctd -f /opt/lnetd/pmacct/etc/netflow.conf
 
+pmacct integration , to use netflow traffic as a demand you need pmacctd configured with sqlite3 support.
 
 LnetD expect the db to be in /opt/lnetd/web_app/database.db and pmacct.db
 
