@@ -1,0 +1,72 @@
+<pre><code>
+LnetD based on local xml 
+
+* On jnp device 
+
+lab@ke-pe3-nbi> show isis database extensive | display xml 
+<rpc-reply xmlns:junos="http://xml.juniper.net/junos/18.3B1/junos">
+-----------------------copy from here ----------------
+    <isis-database-information xmlns="http://xml.juniper.net/junos/18.3B1/junos-routing" junos:style="extensive">
+    .....
+    .....
+    .....
+
+    </isis-database-information>
+-----------------------until here ----------------    
+    <cli>
+        <banner></banner>
+    </cli>
+</rpc-reply>
+
+* Save that into jnp_isis_links as manual_save.xml
+
+* remove junos:style from xml
+
+sed -i 's/junos:style="extensive">/>/g' manual_save.xml
+sed -i 's/junos:style="normal">/>/g' manual_save.xml
+
+* Create a new script 
+
+cp isis_get.py isis_load_xml.py
+
+lab@cpe:/opt/lnetd/inputs/jnp_isis_links$ diff isis_get.py isis_load_xml.py 
+26,27c26,27
+<       dev.open()
+<       dev.timeout = 600
+---
+>       #dev.open()
+>       #dev.timeout = 600
+29c29,31
+<       isis_table = isisTable(dev).get()
+---
+>       #isis_table = isisTable(dev).get()
+>       isis_table = isisTable(path='manual_save.xml')
+>       isis_table = isis_table.get()
+31c33
+<       dev.close()
+---
+>       #dev.close()
+
+lab@cpe:/opt/lnetd/inputs/jnp_isis_links$ more isis_load_xml.patch 
+--- isis_get.py	2019-06-20 11:36:26.069426911 +0100
++++ isis_load_xml.py	2019-07-02 16:57:01.590869800 +0100
+@@ -23,12 +23,14 @@
+     try:
+       logger.info('Connecting to : %s' % devices[name])
+       dev = junos.Device(host=devices[name], user='lab', password='lab123', port='830', gather_facts=False)
+-      dev.open()
+-      dev.timeout = 600
++      #dev.open()
++      #dev.timeout = 600
+       logger.info('Requesting data from device: %s' % devices[name])
+-      isis_table = isisTable(dev).get()
++      #isis_table = isisTable(dev).get()
++      isis_table = isisTable(path='manual_save.xml')
++      isis_table = isis_table.get()
+       logger.info('Data %s received from device: %s' % (isis_table, devices))
+-      dev.close()
++      #dev.close()
+     except Exception as e:
+       logging.exception('Got exception while trying to connect')
+ 
+</code></pre>
