@@ -19,8 +19,13 @@ All 3 adds some dummy devices , if not needed comment out that part.
 Link Latency and Bgp inventory also depends on Nornir configuration. 
 
 #get latency
-0 * * * * cd /opt/lnetd/inputs/nornir && python3 get_latency.py
+
+`0 * * * * cd /opt/lnetd/inputs/nornir && python3 get_latency.py`
+
 #get bgp peers
-0 * * * * cd /opt/lnetd/inputs/nornir && python3 get_bgp_peers.py
+
+`0 * * * * cd /opt/lnetd/inputs/nornir && python3 get_bgp_peers.py`
+
 #get bgp customers
-0 * * * * cd /opt/lnetd/inputs/ipt_cst && python3 get_ipt_cst.py
+
+`0 * * * * cd /opt/lnetd/inputs/ipt_cst && python3 get_ipt_cst.py`
