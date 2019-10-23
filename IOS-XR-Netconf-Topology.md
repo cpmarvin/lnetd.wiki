@@ -23,7 +23,7 @@ modify config.ini to reflect influx or dummy
 
 Then run the following two scripts. At this stage prefixes are not supported on XR.
 
-`python3 to_db_prefixes.py`
+`python3 to_db_links.py`
 
 `python3 to_db_routers.py`
 
