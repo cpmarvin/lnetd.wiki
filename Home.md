@@ -10,5 +10,7 @@ Demo link: http://demo.lnetd.co.uk/
 
 ## LnetD - Presentations
 https://netldn.files.wordpress.com/2019/05/lnetd-netldn.pdf 
+
 https://www.ronog.ro/presentations/Catalin-Petrescu.pdf
+
 https://www.ronog.ro/video-presentations/CATALIN_PETRESCU.mp4
