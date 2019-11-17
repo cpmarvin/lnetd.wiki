@@ -35,6 +35,6 @@ Configure the WEB_IP in the admin section of the app.
 
 `cd /opt/lnetd/web_app`
 
-`python3 app.py`
+`python3 app_v2.py`
 
 go to webserver port 8801 , username is lab password is lab123.
