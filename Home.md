@@ -14,3 +14,5 @@ https://netldn.files.wordpress.com/2019/05/lnetd-netldn.pdf
 https://www.ronog.ro/presentations/Catalin-Petrescu.pdf
 
 https://www.ronog.ro/video-presentations/CATALIN_PETRESCU.mp4
+
+https://www.youtube.com/watch?v=yVOmnNFdCH4&t=22s
