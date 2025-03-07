@@ -17,7 +17,7 @@ LnetD
 
 `cd lnetd/`
 
-`sudo -H pip3 install -r requirements.txt`
+`pip3 install -r requirements.txt`
 
 
 Configure the WEB_IP in the admin section of the app. 
