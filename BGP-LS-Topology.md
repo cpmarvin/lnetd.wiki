@@ -11,7 +11,7 @@ set protocols mpls traffic-engineering database export policy <x>
 
 ```
 
-# pmmactd configuration
+# pmacct configuration
 
 ```
 lab@cpe:~/pmacct/src$ more bgp-ls.conf
