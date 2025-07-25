@@ -3,7 +3,7 @@
 ```
 set protocols bgp group BGP-LS family traffic-engineering unicast
 set protocols bgp group BGP-LS export <x>
-set protocols bgp group BGP-LS neighbor 172.16.0.2 peer-as 64512
+set protocols bgp group BGP-LS neighbor 172.16.0.2 peer-as 65018
 
 set protocols mpls traffic-engineering database import policy <x>
 set protocols mpls traffic-engineering database import bgp-ls-identifier <x>
